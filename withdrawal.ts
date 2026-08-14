@@ -1,0 +1,3 @@
+import {MAX_WITHDRAWAL_NGN,MIN_WITHDRAWAL_NGN,WITHDRAWAL_START_HOUR_WAT,WITHDRAWAL_END_HOUR_WAT} from "./config";
+export function isWithdrawalWindow(date=new Date()){const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Lagos",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(date);const w=p.find(x=>x.type==="weekday")?.value,h=Number(p.find(x=>x.type==="hour")?.value??99);return ["Mon","Tue","Wed","Thu","Fri"].includes(w??"")&&h>=WITHDRAWAL_START_HOUR_WAT&&h<WITHDRAWAL_END_HOUR_WAT}
+export function validateWithdrawalAmount(n:number){if(!Number.isFinite(n))throw new Error("Invalid amount");if(n<MIN_WITHDRAWAL_NGN)throw new Error("Minimum withdrawal is ₦5,000");if(n>MAX_WITHDRAWAL_NGN)throw new Error("Maximum withdrawal is ₦100,000")}
